@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portofolio TKJ | DANZZ</title>
+    <style>
+        /* ----- ROOT VARIABLES (DARK MODE DEFAULT) ----- */
+        :root {
+            --bg-primary: #0b0d15;
+            --bg-container: rgba(18, 22, 33, 0.85);
+            --bg-card: rgba(10, 14, 26, 0.7);
+            --border-color: rgba(0, 180, 255, 0.2);
+            --border-hover: rgba(0, 180, 255, 0.4);
+            --text-primary: #e0e6f0;
+            --text-secondary: #c8d2e6;
+            --text-muted: #8899bb;
+            --badge-bg: rgba(0, 180, 255, 0.15);
+            --chip-bg: #141c2c;
+            --chip-border: #2a3a55;
+            --chip-hover: #1e2b42;
+            --karir-bg: #0f1522;
+            --karir-border: #1f2a40;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            --glow: 0 0 60px rgba(0, 180, 255, 0.15);
+            --toggle-bg: #2a3a55;
+            --code-bg: #0a0e1a;
+            --code-border: #1f2a40;
+        }
+
+        /* ----- LIGHT MODE VARIABLES ----- */
+        body.light-mode {
+            --bg-primary: #f0f4fc;
+            --bg-container: rgba(255, 255, 255, 0.92);
+            --bg-card: rgba(255, 255, 255, 0.8);
+            --border-color: rgba(0, 80, 200, 0.2);
+            --border-hover: rgba(0, 80, 200, 0.5);
+            --text-primary: #1a2332;
+            --text-secondary: #2d3a4f;
+            --text-muted: #5a6f8a;
+            --badge-bg: rgba(0, 80, 200, 0.1);
+            --chip-bg: #e6edf6;
+            --chip-border: #bcc8db;
+            --chip-hover: #d0dcee;
+            --karir-bg: #eef3fa;
+            --karir-border: #cbd6e5;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+            --glow: 0 0 40px rgba(0, 80, 200, 0.08);
+            --toggle-bg: #b0c8e0;
+            --code-bg: #f4f8ff;
+            --code-border: #cbd6e5;
+        }
+
+        /* ----- RESET & BASE ----- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background 0.4s ease, color 0.3s ease;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            background: var(--bg-container);
+            backdrop-filter: blur(6px);
+            border-radius: 32px;
+            padding: 35px 40px;
+            box-shadow: var(--glow), 0 0 120px rgba(100, 0, 255, 0.05);
+            border: 1px solid var(--border-color);
+            transition: 0.4s ease;
+        }
+
+        /* ----- TOP BAR (LOGO + TOGGLE) ----- */
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand img {
+            height: 55px;
+            width: auto;
+            border-radius: 12px;
+            border: 2px solid var(--border-color);
+            transition: 0.3s;
+            background: #fff;
+            padding: 4px;
+        }
+
+        .brand img:hover {
+            border-color: #00d4ff;
+            transform: scale(1.03);
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .brand-text .name {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #00d4ff, #7a2bff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 2px;
+        }
+
+        .brand-text .slogan {
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 400;
+        }
+
+        /* ----- TOGGLE SWITCH ----- */
+        .toggle-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .toggle-wrapper span {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+        }
+
+        .switch {
+            position: relative;
+            width: 52px;
+            height: 28px;
+            background: var(--toggle-bg);
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 1px solid var(--border-color);
+            flex-shrink: 0;
+        }
+
+        .switch .slider {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 20px;
+            height: 20px;
+            background: #fff;
+            border-radius: 50%;
+            transition: 0.35s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .switch.active .slider {
+            left: 27px;
+            background: #0b0d15;
+        }
+
+        .switch.active {
+            background: #00d4ff;
+            border-color: #00d4ff;
+        }
+
+        /* ----- HEADER (TKJ) ----- */
+        .header {
+            text-align: center;
+            padding-bottom: 30px;
+            border-bottom: 2px solid var(--border-color);
+            margin-bottom: 30px;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .header h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #00d4ff, #7a2bff, #00d4ff);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradShift 4s ease infinite;
+            letter-spacing: 3px;
+        }
+
+        @keyframes gradShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .header .sub {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            margin-top: 8px;
+            font-weight: 300;
+        }
+
+        .header .glitch-line {
+            display: block;
+            width: 120px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #00d4ff, transparent);
+            margin: 18px auto 0;
+            border-radius: 10px;
+            animation: pulseLine 2s infinite;
+        }
+
+        @keyframes pulseLine {
+            0%, 100% { opacity: 0.4; transform: scaleX(1); }
+            50% { opacity: 1; transform: scaleX(1.2); }
+        }
+
+        /* ----- GRID UTAMA ----- */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 35px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 850px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+            .header h1 {
+                font-size: 2.6rem;
+            }
+            .container {
+                padding: 22px 18px;
+            }
+            .brand-text .name {
+                font-size: 1.3rem;
+            }
+            .brand img {
+                height: 40px;
+            }
+            .topbar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .toggle-wrapper {
+                justify-content: flex-end;
+            }
+        }
+
+        /* ----- KARTU ----- */
+        .card {
+            background: var(--bg-card);
+            border-radius: 24px;
+            padding: 25px 28px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+            transition: 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: var(--border-hover);
+            box-shadow: var(--glow);
+            transform: translateY(-3px);
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-primary);
+        }
+
+        .card-title .icon {
+            font-size: 1.8rem;
+        }
+
+        .card p,
+        .card li {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--text-secondary);
+        }
+
+        .card ul {
+            list-style: none;
+            padding-left: 4px;
+        }
+
+        .card ul li {
+            padding: 6px 0 6px 28px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%2300d4ff" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>') left center no-repeat;
+            background-size: 18px;
+            margin-bottom: 4px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--badge-bg);
+            color: #7fc9ff;
+            padding: 2px 14px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            border: 1px solid var(--border-color);
+            margin: 3px 4px 3px 0;
+        }
+
+        body.light-mode .badge {
+            color: #0055b3;
+        }
+
+        /* ----- SKILL CHIPS ----- */
+        .skill-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .skill-chips span {
+            background: var(--chip-bg);
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border: 1px solid var(--chip-border);
+            color: var(--text-secondary);
+            transition: 0.2s;
+        }
+
+        .skill-chips span:hover {
+            background: var(--chip-hover);
+            border-color: #00d4ff;
+            box-shadow: 0 0 20px rgba(0, 180, 255, 0.1);
+            transform: scale(1.04);
+        }
+
+        /* ----- KARIR ----- */
+        .karir-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .karir-item {
+            background: var(--karir-bg);
+            padding: 12px 14px;
+            border-radius: 14px;
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border: 1px solid var(--karir-border);
+            color: var(--text-primary);
+        }
+
+        .karir-item small {
+            display: block;
+            font-weight: 300;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        @media (max-width: 550px) {
+            .karir-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ----- PANDUAN BAHASA ----- */
+        .lang-section {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid var(--border-color);
+        }
+
+        .lang-section .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .lang-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        @media (max-width: 1000px) {
+            .lang-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .lang-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .lang-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 22px 20px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+            transition: 0.3s;
+        }
+
+        .lang-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-4px);
+            box-shadow: var(--glow);
+        }
+
+        .lang-card h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .lang-card h3 .icon-lang {
+            font-size: 1.8rem;
+        }
+
+        .lang-card p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        .lang-card code {
+            display: block;
+            background: var(--code-bg);
+            border: 1px solid var(--code-border);
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            color: var(--text-primary);
+            white-space: pre-wrap;
+            word-break: break-word;
+            overflow-x: auto;
+        }
+
+        .lang-card .lang-label {
+            display: inline-block;
+            background: var(--badge-bg);
+            color: #7fc9ff;
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            border: 1px solid var(--border-color);
+            margin-top: 8px;
+        }
+
+        body.light-mode .lang-card .lang-label {
+            color: #0055b3;
+        }
+
+        /* ===== SECTION APLIKASI (BARU) ===== */
+        .app-section {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid var(--border-color);
+        }
+
+        .app-section .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .app-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        @media (max-width: 1000px) {
+            .app-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .app-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .app-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 20px 18px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+            transition: 0.3s;
+        }
+
+        .app-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-4px);
+            box-shadow: var(--glow);
+        }
+
+        .app-card h4 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .app-card .app-icon {
+            font-size: 1.6rem;
+        }
+
+        .app-card p {
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: var(--text-secondary);
+            margin: 8px 0 10px;
+        }
+
+        .app-card .lang-support {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 10px;
+        }
+
+        .app-card .lang-support span {
+            background: var(--chip-bg);
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            border: 1px solid var(--chip-border);
+            color: var(--text-secondary);
+        }
+
+        .app-card .app-download {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 6px 18px;
+            background: var(--badge-bg);
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #7fc9ff;
+            border: 1px solid var(--border-color);
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .app-card .app-download:hover {
+            background: var(--border-hover);
+            color: var(--text-primary);
+        }
+
+        body.light-mode .app-card .app-download {
+            color: #0055b3;
+        }
+
+        /* ----- FOOTER ----- */
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        .footer a {
+            color: #00b4ff;
+            text-decoration: none;
+        }
+        body.light-mode .footer a {
+            color: #0055b3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- TOP BAR: LOGO + TOGGLE -->
+        <div class="topbar">
+            <div class="brand">
+                <img src="IMG_20260723_155856_9200709618844007048.webp" alt="DANZZ Logo" />
+                <div class="brand-text">
+                    <span class="name">DANZZ</span>
+                    <span class="slogan">BUILD · CODE · INNOVATE</span>
+                </div>
+            </div>
+            <div class="toggle-wrapper">
+                <span>🌙</span>
+                <div class="switch" id="themeToggle">
+                    <div class="slider"></div>
+                </div>
+                <span>☀️</span>
+            </div>
+        </div>
+
+        <!-- HEADER TKJ -->
+        <div class="header">
+            <h1>⚡ TKJ ⚡</h1>
+            <div class="sub">Teknik Komputer &amp; Jaringan</div>
+            <span class="glitch-line"></span>
+            <div style="margin-top: 12px; font-size: 0.9rem; color: var(--text-muted);">
+                Portofolio Lengkap · XCRL AI
+            </div>
+        </div>
+
+        <!-- GRID 2 KOLOM -->
+        <div class="grid-2">
+
+            <!-- KOLOM KIRI -->
+            <div>
+                <div class="card">
+                    <div class="card-title"><span class="icon">📘</span> Apa itu TKJ?</div>
+                    <p>
+                        <strong>Teknik Komputer dan Jaringan (TKJ)</strong> adalah salah satu jurusan di SMK yang
+                        mempelajari <strong>perakitan, pemeliharaan, dan administrasi</strong> perangkat keras &amp; lunak
+                        komputer, serta <strong>instalasi, konfigurasi, dan keamanan jaringan</strong>.
+                    </p>
+                    <p style="margin-top: 14px;">
+                        TKJ membekali siswa dengan kemampuan <strong>teknis dan analitis</strong> untuk merancang,
+                        mengelola, dan memecahkan masalah pada infrastruktur IT skala kecil hingga enterprise.
+                    </p>
+                    <div style="margin-top: 18px;">
+                        <span class="badge">💻 Hardware</span>
+                        <span class="badge">🌐 Jaringan</span>
+                        <span class="badge">🔐 Keamanan</span>
+                        <span class="badge">☁️ Cloud</span>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top: 22px;">
+                    <div class="card-title"><span class="icon">📚</span> Apa Saja yang Dipelajari?</div>
+                    <ul>
+                        <li><strong>Perakitan &amp; Troubleshooting PC</strong> – identifikasi komponen, instalasi, dan perbaikan.</li>
+                        <li><strong>Sistem Operasi</strong> – Windows Server, Linux (Debian/Ubuntu), serta CLI.</li>
+                        <li><strong>Jaringan Dasar &amp; Lanjutan</strong> – OSI Layer, TCP/IP, routing, switching, VLAN.</li>
+                        <li><strong>Administrasi Server</strong> – DHCP, DNS, Web Server, Mail Server, Proxy.</li>
+                        <li><strong>Keamanan Jaringan</strong> – firewall, IDS/IPS, VPN, dan hardening.</li>
+                        <li><strong>Cloud Computing</strong> – virtualisasi (Proxmox, VMware), layanan cloud (AWS, GCP).</li>
+                        <li><strong>Scripting &amp; Otomatisasi</strong> – Bash, Python, atau PowerShell untuk automation.</li>
+                        <li><strong>Proyek Infrastruktur</strong> – desain topologi, simulasi dengan Cisco Packet Tracer / GNS3.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- KOLOM KANAN -->
+            <div>
+                <div class="card">
+                    <div class="card-title"><span class="icon">🧰</span> Keterampilan Wajib TKJ</div>
+                    <div class="skill-chips">
+                        <span>🔧 Instalasi OS</span>
+                        <span>📡 Konfigurasi Router</span>
+                        <span>🛡️ Firewall</span>
+                        <span>📶 Wireless</span>
+                        <span>🧪 Troubleshooting</span>
+                        <span>📦 Virtualisasi</span>
+                        <span>⚙️ Scripting</span>
+                        <span>☁️ Cloud</span>
+                        <span>🔍 Monitoring</span>
+                        <span>🗄️ Database Dasar</span>
+                    </div>
+
+                    <div style="margin-top: 24px;">
+                        <div class="card-title" style="font-size: 1.2rem; margin-bottom: 8px;"><span class="icon">🚀</span> Prospek Karir</div>
+                        <div class="karir-grid">
+                            <div class="karir-item">Network Engineer <small>perancang &amp; pemelihara jaringan</small></div>
+                            <div class="karir-item">System Administrator <small>kelola server &amp; infrastruktur</small></div>
+                            <div class="karir-item">IT Support <small>helpdesk &amp; perbaikan perangkat</small></div>
+                            <div class="karir-item">Security Analyst <small>keamanan dan audit jaringan</small></div>
+                            <div class="karir-item">Cloud Architect <small>arsitektur cloud hybrid</small></div>
+                            <div class="karir-item">Network Consultant <small>konsultan solusi IT</small></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top: 22px;">
+                    <div class="card-title"><span class="icon">📌</span> Tips Sukses di TKJ</div>
+                    <ul>
+                        <li><strong>🔥 Praktik &gt; Teori</strong> – sering-sering laboratorium dan simulasi.</li>
+                        <li><strong>📜 Sertifikasi</strong> – ambil CCNA, MTCNA, atau CompTIA Network+.</li>
+                        <li><strong>🔬 Ikuti Kompetisi</strong> – LKS, Cisco NetRiders, atau CTF.</li>
+                        <li><strong>📂 Buat Portofolio</strong> – dokumentasikan proyek jaringanmu.</li>
+                        <li><strong>🧠 Belajar Cloud &amp; DevOps</strong> – masa depan ada di sana.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== PANDUAN BAHASA ===== -->
+        <div class="lang-section">
+            <div class="section-title">
+                <span>💻</span> Panduan Cepat: Bahasa Pemrograman &amp; Markup
+            </div>
+            <div class="lang-grid">
+                <div class="lang-card">
+                    <h3><span class="icon-lang">🐍</span> Python</h3>
+                    <p><strong>Cara pakai:</strong> Install Python, buat file <code>.py</code>, jalankan dengan <code>python nama.py</code>.</p>
+                    <code># Hello World
+print("Halo, TKJ!")</code>
+                    <span class="lang-label">Interpreted · Serbaguna</span>
+                </div>
+                <div class="lang-card">
+                    <h3><span class="icon-lang">🌐</span> HTML</h3>
+                    <p><strong>Cara pakai:</strong> Tulis struktur halaman, simpan sebagai <code>.html</code>, buka di browser.</p>
+                    <code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;title&gt;TKJ&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Halo Dunia&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code>
+                    <span class="lang-label">Markup · Dasar Web</span>
+                </div>
+                <div class="lang-card">
+                    <h3><span class="icon-lang">⚙️</span> C++</h3>
+                    <p><strong>Cara pakai:</strong> Kompilasi dengan <code>g++ -o output source.cpp</code>, lalu jalankan <code>./output</code>.</p>
+                    <code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    cout &lt;&lt; "Halo TKJ!";
+    return 0;
+}</code>
+                    <span class="lang-label">Compiled · Kinerja Tinggi</span>
+                </div>
+                <div class="lang-card">
+                    <h3><span class="icon-lang">🎨</span> CSS</h3>
+                    <p><strong>Cara pakai:</strong> Sisipkan di <code>&lt;style&gt;</code> atau file <code>.css</code> eksternal.</p>
+                    <code>/* Gaya dasar */
+body {
+    background: #0b0d15;
+    color: #e0e6f0;
+}</code>
+                    <span class="lang-label">Styling · Desain Web</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== SECTION APLIKASI MOBILE (BARU) ===== -->
+        <div class="app-section">
+            <div class="section-title">
+                <span>📱</span> Aplikasi Mobile untuk Coding (Python, HTML, CSS, C++, JS)
+            </div>
+            <div class="app-grid">
+
+                <div class="app-card">
+                    <h4><span class="app-icon">🧠</span> DevDuo IDE</h4>
+                    <p>AI coding assistant, multi-tab, split preview untuk HTML/CSS/JS. Support 100+ bahasa.</p>
+                    <div class="lang-support">
+                        <span>🐍 Python</span><span>🌐 HTML</span><span>🎨 CSS</span><span>⚙️ C++</span><span>📜 JS</span>
+                    </div>
+                    <a href="#" class="app-download">🔗 Google Play</a>
+                </div>
+
+                <div class="app-card">
+                    <h4><span class="app-icon">📝</span> Code Editor PRO</h4>
+                    <p>All-in-one studio: Python, HTML, CSS, C++ compiler, AI auto-complete, debugger offline.</p>
+                    <div class="lang-support">
+                        <span>🐍 Python</span><span>🌐 HTML</span><span>🎨 CSS</span><span>⚙️ C++</span><span>📜 JS</span>
+                    </div>
+                    <a href="#" class="app-download">🔗 Google Play</a>
+                </div>
+
+                <div class="app-card">
+                    <h4><span class="app-icon">🤖</span> SmartIDE</h4>
+                    <p>Offline, terminal Linux lengkap (2600+ package), AI GPT-4o. Support React, Django, dll.</p>
+                    <div class="lang-support">
+                        <span>🐍 Python</span><span>🌐 HTML</span><span>🎨 CSS</span><span>⚙️ C++</span><span>📜 JS</span>
+                    </div>
+                    <a href="#" class="app-download">🔗 Google Play</a>
+                </div>
+
+                <div class="app-card">
+                    <h4><span class="app-icon">🐧</span> Termux</h4>
+                    <p>Terminal Linux di Android. Install Python, GCC, Node.js, dan lain-lain via <code>pkg</code>.</p>
+                    <div class="lang-support">
+                        <span>🐍 Python</span><span>🌐 HTML*</span><span>⚙️ C++</span><span>📜 JS</span>
+                    </div>
+                    <a href="#" class="app-download">🔗 F-Droid</a>
+                </div>
+
+                <div class="app-card">
+                    <h4><span class="app-icon">⚡</span> Codeflash</h4>
+                    <p>Editor ringan support 200+ bahasa, offline dokumentasi, preview HTML/CSS/JS langsung.</p>
+                    <div class="lang-support">
+                        <span>🐍 Python</span><span>🌐 HTML</span><span>🎨 CSS</span><span>⚙️ C++</span><span>📜 JS</span>
+                    </div>
+                    <a href="#" class="app-download">🔗 Google Play</a>
+                </div>
+
+                <div class="app-card">
+                    <h4><span class="app-icon">📱</span> AIDE</h4>
+                    <p>IDE buat develop aplikasi Android pakai Java, C/C++, dan HTML5/CSS/JS (PhoneGap).</p>
+                    <div class="lang-support">
+                        <span>🌐 HTML</span><span>🎨 CSS</span><span>⚙️ C++</span><span>📜 JS</span>
+                    </div>
+                    <a href="#" class="app-download">🔗 Google Play</a>
+                </div>
+
+                <div class="app-card">
+                    <h4><span class="app-icon">☁️</span> OneCompiler</h4>
+                    <p>Online compiler 100+ bahasa, ringan, cepat. Cocok buat latihan dadakan.</p>
+                    <div class="lang-support">
+                        <span>🐍 Python</span><span>🌐 HTML</span><span>⚙️ C++</span><span>📜 JS</span>
+                    </div>
+                    <a href="#" class="app-download">🔗 Web App</a>
+                </div>
+
+                <div class="app-card">
+                    <h4><span class="app-icon">📚</span> Programming Hub</h4>
+                    <p>Belajar interaktif + run code langsung. Support banyak bahasa.</p>
+                    <div class="lang-support">
+                        <span>🐍 Python</span><span>🌐 HTML</span><span>🎨 CSS</span><span>⚙️ C++</span><span>📜 JS</span>
+                    </div>
+                    <a href="#" class="app-download">🔗 Google Play</a>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer">
+            ⚡ Portofolio TKJ · Didesain oleh <a href="#">XCRL AI</a> · Untuk edukasi dan inspirasi
+        </div>
+
+    </div>
+
+    <script>
+        // ===== DARK MODE TOGGLE =====
+        const toggle = document.getElementById('themeToggle');
+        const body = document.body;
+
+        if (localStorage.getItem('theme') === 'light') {
+            body.classList.add('light-mode');
+            toggle.classList.add('active');
+        }
+
+        toggle.addEventListener('click', () => {
+            body.classList.toggle('light-mode');
+            toggle.classList.toggle('active');
+            if (body.classList.contains('light-mode')) {
+                localStorage.setItem('theme', 'light');
+            } else {
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+
+        // ===== 3D HOVER CARD EFFECT =====
+        document.querySelectorAll('.card, .lang-card, .app-card').forEach((card) => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const angleX = (y - centerY) / 20;
+                const angleY = (centerX - x) / 20;
+                card.style.transform =
+                    `perspective(800px) rotateX(${angleX}deg) rotateY(${angleY}deg) scale(1.01)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg) scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
